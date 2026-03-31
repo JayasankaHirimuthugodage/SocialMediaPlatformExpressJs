@@ -21,11 +21,11 @@ app.get('/', (req, res) => {
   const page = parseInt(req.query.page, 10) || 1;
   const limit = parseInt(req.query.limit, 10) || 5;
   const posts = postService.getAllPosts(page, limit);
-  
+
   res.render('home', { posts });
 });
 
-// Mount the API routes
+// API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/posts', postRoutes);
 
